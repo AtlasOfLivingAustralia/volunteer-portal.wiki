@@ -10,7 +10,7 @@ Each time a Task or Field is updated, the task is dumped into a request paramete
 
 The next time the user loads a page after being awarded an achievement they will be greeted with a modal dialogue to inform them:
 
-**TODO** Image
+
 
 ##The Dashboard
 
@@ -154,8 +154,10 @@ Task Documents in the ElasticSearch index have the following fields:
 
 The achievement admin page has tabs for testing a user's eligibility and for awarding achievements to a user regardless of eligibility.  These tools can be used to test an achievement behaves correctly prior to flicking the "on" switch.
 
+####Edit page, test tab
 The testing tab defaults to the current user.  You may enter an alternative user in the type ahead field.  The user will then be evaluated and a simple true/false will be displayed to determine if the user would be awarded the achievement.
 
+####Edit page, award tab
 The awards tab lists all users currently awarded the achievement.  It will also present whether they are currently eligible for the achievement.  The red "X" button can remove an individual award.  The large buttons at the top can be used to evaluate and award the achievement to *all* users if they're eligible or remove all awards of the achievement.
 
 **NOTE**: The Award All Eligible button can put the server under considerable load.
@@ -163,6 +165,12 @@ The awards tab lists all users currently awarded the achievement.  It will also 
 Removing an achievement award is noted in the log, including the user, the achievement and the date awarded in case it needs to be re-instated manually.
 
 *TODO* Add confirmation dialogues for unaward actions.
+
+An award can be granted manually even if the user is not eligible for it using the "Grant achievement" box at the bottom of the page:
+
+
+
+####Admin Tools page
 
 Finally, the admin tools page allows the submission of arbitrary queries and aggregations to be run against the current index.  It returns a JSON document that represents the entire `SearchResults` object.
 
