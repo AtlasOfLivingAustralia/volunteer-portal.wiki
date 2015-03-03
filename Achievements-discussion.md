@@ -6,33 +6,13 @@
  * Achievements have a:
    - name: Used under the image
    - description: Hover text for the image
-   - badge: Image for the achievement, should be
+   - badge: Image for the achievement, this image should have a transparent background and will be sized to 140px x 140px when displayed on the UI.
    - on/off toggle: Enables/disables the evaluation and granting of this achievement to users.  Users to whom this achievement is already granted are unaffected.
    - type: Determines what kind of achievements this is, options are:
      + ElasticSearch query and aggregation
      + ElasticSearch query
      + Groovy script
  * Creating an achievement will generally require some developer time to write and test the queries/code behind it.
-
-*ElasticSearch queries should be changed to filters?*
-
-Currently ES Queries are being used.  Perhaps it should be filters only:
-
-http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/query-dsl.html
-
-"Filters are very handy since they perform an order of magnitude better than plain queries since no scoring is performed and they are automatically cached."
-
-Investigate whether filters can be used directly in the setQuery call or whether
-they require their own call to the ES client.
-
-May be some issues as filter syntax looks weirder and may present issues with
-extracting results:
-
-http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/query-dsl-term-filter.html
-
-vs
-
-http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/query-dsl-term-query.html
 
 ###ElasticSearch queries, aggregations
 
@@ -50,7 +30,7 @@ The following variables are available for string subsitution:
 
  * userId: the id of the user being evaluated for the achievement
 
-eg, to make the above not specific to userId 8737 use:
+eg, to genericise the above, replace the 8737 with ${userId} like so:
 
 ```
 {
@@ -119,7 +99,11 @@ needs to be hidden on the edit UI.
 
 ###Groovy type queries:
 
-Use a groovy script
+Use a groovy script, which is granted access to:
+
+ * applicationContext, the Spring applicationContext for the digivol application
+ * user, the user the achievement is being evaluated for
+ * taskId, the task id that caused the achievement to be evaluated (may be null)
 
 ###ElasticSearch index fields:
 
@@ -134,3 +118,23 @@ Documents in the ElasticSearch index have the following fields:
 ####ElasticSearch query and aggregation
 
  * Uses an initial ES query to filter the documents being considered, eg to the user being evaluated:
+
+####*ElasticSearch queries should be changed to filters?*
+
+Currently ES Queries are being used.  Perhaps it should be filters only:
+
+http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/query-dsl.html
+
+"Filters are very handy since they perform an order of magnitude better than plain queries since no scoring is performed and they are automatically cached."
+
+Investigate whether filters can be used directly in the setQuery call or whether
+they require their own call to the ES client.
+
+May be some issues as filter syntax looks weirder and may present issues with
+extracting results:
+
+http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/query-dsl-term-filter.html
+
+vs
+
+http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/query-dsl-term-query.html
