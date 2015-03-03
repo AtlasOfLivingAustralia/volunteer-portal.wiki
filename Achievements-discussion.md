@@ -158,6 +158,8 @@ The testing tab defaults to the current user.  You may enter an alternative user
 
 The awards tab lists all users currently awarded the achievement.  It will also present whether they are currently eligible for the achievement.  The red "X" button can remove an individual award.  The large buttons at the top can be used to evaluate and award the achievement to *all* users if they're eligible or remove all awards of the achievement.
 
+**NOTE**: The Award All Eligible button can put the server under considerable load.
+
 Removing an achievement award is noted in the log, including the user, the achievement and the date awarded in case it needs to be re-instated manually.
 
 *TODO* Add confirmation dialogues for unaward actions.
