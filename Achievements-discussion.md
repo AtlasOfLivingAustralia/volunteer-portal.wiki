@@ -10,7 +10,7 @@ Each time a Task or Field is updated, the task is dumped into a request paramete
 
 The next time the user loads a page after being awarded an achievement they will be greeted with a modal dialogue to inform them:
 
-
+![image](https://cloud.githubusercontent.com/assets/1750790/6457351/c6184282-c1c8-11e4-93bd-6dd2816b1022.png)
 
 ##The Dashboard
 
