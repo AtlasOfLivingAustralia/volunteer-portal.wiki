@@ -1,5 +1,21 @@
 #Achievements
 
+##Awarding achievements
+
+Each time a Task or Field is updated, the task is dumped into a request parameter.  Once the request completes a grails filter is run, which collects all the task ids that were updated in the request and indexes them (synchronously).  Once the index is completed, the current user and all transcribers and validators from the task(s) are collected and all achievements that have not yet been awarded are evaluated for each user.
+
+**TODO** gather metrics to determine performance impact of sync indexing / evaluation.
+
+##Awarded achievements
+
+The next time the user loads a page after being awarded an achievement they will be greeted with a modal dialogue to inform them:
+
+**TODO** Image
+
+##The Dashboard
+
+All awarded achievements can be viewed on the dashboard.  Non awarded achievements are also present but are greyed out
+
 ##Creating an achievement:
 
  * Achievements are created in the Admin section:
@@ -79,17 +95,38 @@ At the moment, the means of evaluating an aggregation is via a groovy script.
 
 The script is granted access to a
 `org.elasticsearch.action.search.SearchResponse` typed variable with the name
-'searchResponse', the id of the task that triggered this evaluation under `taskId`
+`searchResponse`, the id of the task that triggered this evaluation under `taskId`
 (may be null and probably to be removed) and the user being evaluated under
 `user`.  The script should return a boolean, with true indicating the aggregation
 matches the conditions for the achievement, false otherwise.
 
-For example, to ensure that at least 7 buckets exist with 7 tasks (ie for an x
-tasks in y projects type achievement) you would use:
+#####Aggregation evaluation examples
+
+Assuming we have a search query of:
+
+```
+{
+    "term" : { "fullyTranscribedBy" : "${userId}" }
+}
+```
+
+And an aggregation of:
+
+```
+{
+    "projectids" : {
+      "terms" : { "field" : "projectid", "size": 7 }
+    }
+}
+```
+
+ to ensure that a user has transcribed tasks in at least 7 projects, you can use:
+
+Or to ensure that the user has transcribed 10 tasks in 7 different projects you could use:
 
 ```
 def projectIds = searchResponse.aggregations.get('projectids')
-projectIds.buckets().size() > 7 && projectIds.buckets*.docCount.min() >= 7
+projectIds.buckets.size() >= 7 && projectIds.buckets*.docCount.min() >= 10
 ```
 
 *NOTE* The `count` field is ignored in the Aggregation at the moment, probably
@@ -105,19 +142,27 @@ Use a groovy script, which is granted access to:
  * user, the user the achievement is being evaluated for
  * taskId, the task id that caused the achievement to be evaluated (may be null)
 
+Typically using this sort of query would be a last resort.
+
 ###ElasticSearch index fields:
 
-Documents in the ElasticSearch index have the following fields:
+Task Documents in the ElasticSearch index have the following fields:
 
 ***TODO***
 
-###Achievement types:
+###Testing achievments
 
- Discussion of how each achievement type works:
+The achievement admin page has tabs for testing a user's eligibility and for awarding achievements to a user regardless of eligibility.  These tools can be used to test an achievement behaves correctly prior to flicking the "on" switch.
 
-####ElasticSearch query and aggregation
+The testing tab defaults to the current user.  You may enter an alternative user in the type ahead field.  The user will then be evaluated and a simple true/false will be displayed to determine if the user would be awarded the achievement.
 
- * Uses an initial ES query to filter the documents being considered, eg to the user being evaluated:
+The awards tab lists all users currently awarded the achievement.  It will also present whether they are currently eligible for the achievement.  The red "X" button can remove an individual award.  The large buttons at the top can be used to evaluate and award the achievement to *all* users if they're eligible or remove all awards of the achievement.
+
+Removing an achievement award is noted in the log, including the user, the achievement and the date awarded in case it needs to be re-instated manually.
+
+*TODO* Add confirmation dialogues for unaward actions.
+
+Finally, the admin tools page allows the submission of arbitrary queries and aggregations to be run against the current index.  It returns a JSON document that represents the entire `SearchResults` object.
 
 ####*ElasticSearch queries should be changed to filters?*
 
