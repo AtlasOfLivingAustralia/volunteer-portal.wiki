@@ -14,7 +14,9 @@ The next time the user loads a page after being awarded an achievement they will
 
 ##The Dashboard
 
-All awarded achievements can be viewed on the dashboard.  Non awarded achievements are also present but are greyed out
+All awarded achievements can be viewed on the dashboard.  Non awarded achievements are also present but are greyed out:
+
+![image](https://cloud.githubusercontent.com/assets/1750790/6457364/09875a8a-c1c9-11e4-9ec3-bf97afc2fce3.png)
 
 ##Creating an achievement:
 
@@ -155,9 +157,15 @@ Task Documents in the ElasticSearch index have the following fields:
 The achievement admin page has tabs for testing a user's eligibility and for awarding achievements to a user regardless of eligibility.  These tools can be used to test an achievement behaves correctly prior to flicking the "on" switch.
 
 ####Edit page, test tab
+
+![image](https://cloud.githubusercontent.com/assets/1750790/6457405/6d18bd6e-c1c9-11e4-8eb7-fe8d7dccd3f4.png)
+
 The testing tab defaults to the current user.  You may enter an alternative user in the type ahead field.  The user will then be evaluated and a simple true/false will be displayed to determine if the user would be awarded the achievement.
 
 ####Edit page, award tab
+
+![image](https://cloud.githubusercontent.com/assets/1750790/6457414/82521cb6-c1c9-11e4-90fa-d394db94d08b.png)
+
 The awards tab lists all users currently awarded the achievement.  It will also present whether they are currently eligible for the achievement.  The red "X" button can remove an individual award.  The large buttons at the top can be used to evaluate and award the achievement to *all* users if they're eligible or remove all awards of the achievement.
 
 **NOTE**: The Award All Eligible button can put the server under considerable load.
@@ -166,11 +174,11 @@ Removing an achievement award is noted in the log, including the user, the achie
 
 *TODO* Add confirmation dialogues for unaward actions.
 
-An award can be granted manually even if the user is not eligible for it using the "Grant achievement" box at the bottom of the page:
-
-
+An award can be granted manually even if the user is not eligible for it using the "Grant achievement" box at the bottom of the page.
 
 ####Admin Tools page
+
+![image](https://cloud.githubusercontent.com/assets/1750790/6457422/9d0a1c16-c1c9-11e4-9926-0697be51ee09.png)
 
 Finally, the admin tools page allows the submission of arbitrary queries and aggregations to be run against the current index.  It returns a JSON document that represents the entire `SearchResults` object.
 
