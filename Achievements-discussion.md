@@ -14,7 +14,7 @@ The next time the user loads a page after being awarded an achievement they will
 
 ##The Dashboard
 
-All awarded achievements can be viewed on the dashboard.  Non awarded achievements are also present but are greyed out:
+All awarded achievements can be viewed on the dashboard.  Non awarded achievements are also present but are greyed out (the following is a terrible example because the badge itself is silver/grey):
 
 ![image](https://cloud.githubusercontent.com/assets/1750790/6457364/09875a8a-c1c9-11e4-9ec3-bf97afc2fce3.png)
 
