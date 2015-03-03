@@ -134,7 +134,7 @@ projectIds.buckets.size() >= 7 && projectIds.buckets*.docCount.min() >= 10
 *NOTE* The `count` field is ignored in the Aggregation at the moment, probably
 needs to be hidden on the edit UI.
 
-*TODO* Can the groovy be removed?
+*TODO* Can the groovy be removed and replaced with just bucket size, min docCount fields?
 
 ###Groovy type queries:
 
