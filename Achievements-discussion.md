@@ -1,5 +1,3 @@
-#Achievements
-
 ##Awarding achievements
 
 Each time a Task or Field is updated, the task is dumped into a request parameter.  Once the request completes a grails filter is run, which collects all the task ids that were updated in the request and indexes them (synchronously).  Once the index is completed, the current user and all transcribers and validators from the task(s) are collected and all achievements that have not yet been awarded are evaluated for each user.
