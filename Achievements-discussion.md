@@ -149,68 +149,86 @@ Typically using this sort of query would be a last resort.
 Task Documents in the ElasticSearch index have the following mapping:
 
 ```json
-        {
-            "mappings": {
-                "task": {
-                    "dynamic_templates": [
-                    ],
-                    "_all": {
-                        "enabled": true,
-                        "store": "yes"
-                    },
-                    "properties": {
-                        "id" : {"type" : "long"},
-                        "projectId" : {"type" : "long"},
-                        "externalIdentifier" : {"type" : "string", "index": "not_analyzed" },
-                        "externalUrl" : {"type" : "string", "index": "not_analyzed"},
-                        "fullyTranscribedBy" : {"type" : "string", "index": "not_analyzed"},
-                        "dateFullyTranscribed" : {"type" : "date"},
-                        "fullyValidatedBy" : {"type" : "string", "index": "not_analyzed"},
-                        "dateFullyValidated" : {"type" : "date"},
-                        "isValid" : {"type" : "boolean"},
-                        "created" : {"type" : "date"},
-                        "lastViewed" : {"type" : "date"},
-                        "lastViewedBy" : {"type" : "string", "index": "not_analyzed"},
-                        "fields" : {
-                            "type" : "nested",
-                            "include_in_parent": true,
-                            "properties": {
-                                "fieldid" : {"type": "long" },
-                                "name"  : { "type": "string", "index": "not_analyzed" },
-                                "recordIdx" : {"type": "integer" },
-                                "value"  : {
-                                    "type": "string",
-                                    "index": "not_analyzed",
-                                    "fields": {
-                                        "analyzed": {
-                                            "type": "string",
-                                            "index": "analyzed"
-                                        }
-                                    }
-                                },
-                                "transcribedByUserId": {"type": "string", "index": "not_analyzed" },
-                                "validatedByUserId": {"type": "string", "index": "not_analyzed" },
-                                "updated" : {"type" : "date"},
-                                "created" : {"type" : "date"}
-                            }
-                        },
-                        "project" : {
-                            "type" : "object",
-                            "properties" : {
-                                "projectType" : { "type" : "string", "index": "not_analyzed" },
-                                "institution" : { "type" : "string"},
-                                "institutionCollectoryId": { "type" : "string", "index": "not_analyzed" },
-                                "harvestableByAla": { "type" : "boolean" },
-                                "mapRef": { "type": "geo_point", "lat_lon": true },
-                                "name" : { "type" : "string" },
-                                "templateName" : { "type" : "string", "index": "not_analyzed"},
-                                "templateViewName" : { "type" : "string", "index": "not_analyzed"},
-                            }
-                        }
-                    }
+{
+  "mappings": {
+    "task": {
+      "dynamic_templates": [
+      ],
+      "_all": {
+        "enabled": true,
+        "store": "yes"
+      },
+      "properties": {
+        "id" : {"type" : "long"},
+        "projectId" : {"type" : "long"},
+        "externalIdentifier" : {"type" : "string", "index": "not_analyzed" },
+        "externalUrl" : {"type" : "string", "index": "not_analyzed"},
+        "fullyTranscribedBy" : {"type" : "string", "index": "not_analyzed"},
+        "dateFullyTranscribed" : {"type" : "date"},
+        "fullyValidatedBy" : {"type" : "string", "index": "not_analyzed"},
+        "dateFullyValidated" : {"type" : "date"},
+        "isValid" : {"type" : "boolean"},
+        "created" : {"type" : "date"},
+        "lastViewed" : {"type" : "date"},
+        "lastViewedBy" : {"type" : "string", "index": "not_analyzed"},
+        "fields" : {
+          "type" : "nested",
+          "include_in_parent": true,
+          "properties": {
+            "fieldid" : {"type": "long" },
+            "name"  : { "type": "string", "index": "not_analyzed" },
+            "recordIdx" : {"type": "integer" },
+            "value"  : {
+              "type": "string",
+              "index": "not_analyzed",
+              "fields": {
+                "analyzed": {
+                  "type": "string",
+                  "index": "analyzed"
                 }
-            }
+              }
+            },
+            "transcribedByUserId": {"type": "string", "index": "not_analyzed" },
+            "validatedByUserId": {"type": "string", "index": "not_analyzed" },
+            "updated" : {"type" : "date"},
+            "created" : {"type" : "date"}
+          }
+        },
+        "project" : {
+          "type" : "object",
+          "properties" : {
+            "name" : {
+              "type": "string",
+              "index": "not_analyzed",
+              "fields": {
+                "analyzed": {
+                  "type": "string",
+                  "index": "analyzed"
+                }
+              }
+            },
+            "projectType" : { "type" : "string", "index": "not_analyzed" },
+            "institution" : {
+              "type": "string",
+              "index": "not_analyzed",
+              "fields": {
+                "analyzed": {
+                  "type": "string",
+                  "index": "analyzed"
+                }
+              }
+            },
+            "institutionCollectoryId": { "type" : "string", "index": "not_analyzed" },
+            "harvestableByAla": { "type" : "boolean" },
+            "mapRef": { "type": "geo_point", "lat_lon": true },
+            "templateName" : { "type" : "string", "index": "not_analyzed"},
+            "templateViewName" : { "type" : "string", "index": "not_analyzed"},
+          }
         }
+      }
+    }
+  }
+}
 ```
 
 ###Testing achievments
