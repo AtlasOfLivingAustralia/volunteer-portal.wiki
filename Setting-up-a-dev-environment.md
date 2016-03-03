@@ -7,7 +7,7 @@
 5. Setup /data directory: `mkdir -p /data/volunteer; mkdir -p /data/volunteer-portal/config`
 6. Add external config file for CAS: `/data/volunteer-portal/config/volunteer-portal.config`
 7. Install a web server and start it, eg: `sudo apachectl start`
-8. Symlink `http://localhost/data` to `/data`, eg: 'cd /Library/WebServer/Documents/; ln -s data /data`
+8. Symlink `http://localhost/data` to `/data`, eg: `cd /Library/WebServer/Documents/; ln -s data /data`
 9. Install example DB dump: `pg_restore -C -d postgres $dump_path`
 10. For ALA CAS, give your local machine a .ala.org.au hostname, eg: `devt.ala.org.au` by editting `/etc/hosts` and adding a line like: `::1 devt.ala.org.au` and `127.0.0.1 devt.ala.org.au`
 
