@@ -9,6 +9,6 @@
 7. Install a web server and start it, eg: `sudo apachectl start`
 8. Symlink `http://localhost/data` to `/data`, eg: 'cd /Library/WebServer/Documents/; ln -s data /data`
 9. Install example DB dump: `pg_restore -C -d postgres $dump_path`
-10. For ALA CAS, give your local machine a .ala.org.au hostname, eg: `devt.ala.org.au` by editting `/etc/hosts/` and adding a line like: `::1 devt.ala.org.au` and `127.0.0.1 devt.ala.org.au`
+10. For ALA CAS, give your local machine a .ala.org.au hostname, eg: `devt.ala.org.au` by editting `/etc/hosts` and adding a line like: `::1 devt.ala.org.au` and `127.0.0.1 devt.ala.org.au`
 
 > For production, one should run behind nginx.  The ansible "scripts" have not been updated to reflect this yet.
